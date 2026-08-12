@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.animate-pulse-dot { animation: pulse-dot 1.5s ease infinite; }
+
+/* Map styles */
+.leaflet-container {
+  background: #0f172a !important;
+  font-family: var(--font-inter) !important;
+}
+
+.leaflet-tile { filter: brightness(0.7) contrast(1.1) saturate(0.8) hue-rotate(200deg); }
+
+/* Custom marker */
+.custom-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Investigation trace */
+.trace-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.trace-step.complete { color: #22c55e; }
+.trace-step.running { color: #3b82f6; }
+.trace-step.pending { color: #475569; }
